@@ -10,7 +10,7 @@ RUN 명령어는 도커파일로부터 도커 이미지를 빌드하는 순간�
 
 그래서, RUN 명령어는 라이브러리 설치를 하는 부분에서 주로 활용이 됩니다.
 
-```xml
+```Docker file
 FROM python:3.7.9
 
 RUN pip install -r requirements.txt
@@ -24,8 +24,8 @@ CMD 명령어는 RUN 명령어가 이미지를 빌드할 때 실행되는 것과
 
 바로 아래 예시를 활용하여 확인해보도록 하겠습니다.
 
-```xml
-#dockerfile_cmd
+```Docker file
+# dockerfile_cmd
 
 FROM ubuntu:16.04
 
@@ -38,13 +38,13 @@ CMD ["echo", "CMD test"]
 
 참고로 -f는 도커파일의 파일명을 지정하는 옵션이고, -t는 생성할 이미지의 이름을 지정하는 옵션입니다.
 
-```xml
+```Docker file
 docker build . -f dockerfile_cmd -t cmd_test
 ```
 
 이제 생성된 이미지를 아래와 같이 실행해보겠습니다.
 
-```xml
+```Docker file
 docker run cmd_test
 ```
 
@@ -58,8 +58,8 @@ ENTRYPOINT는 CMD 명령어와 비슷합니다.
 
 예시로 바로 확인해보도록 하겠습니다.
 
-```xml
-#dockerfile_entrypoint
+```Docker file
+# dockerfile_entrypoint
 
 FROM ubuntu:16.04
 
@@ -68,7 +68,7 @@ ENTRYPOINT ["echo", "ENTRYPOINT test"]
 
 위와 같이 도커파일을 작성한 후에 이미지를 빌드하고 실행해보도록 하겠습니다.
 
-```xml
+```Docker file
 docker build . -f dockerfile_entrypoint -t entrypoint_test
 docker run entrypoint_test
 ```
@@ -85,7 +85,7 @@ docker run entrypoint_test
 
 그러면 위에서 만들었던 도커파일을 활용하여 어떻게 다른지 확인해보도록 하겠습니다.
 
-```xml
+```Docker file
 docker run cmd_test echo hello
 ```
 
@@ -95,7 +95,7 @@ docker run cmd_test echo hello
 
 똑같이 entrypoint_test 이미지도 실행해보겠습니다.
 
-```xml
+```Docker file
 docker run entrypoint_test echo hello
 ```
 
