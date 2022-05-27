@@ -10,7 +10,7 @@ RUN 명령어는 도커파일로부터 도커 이미지를 빌드하는 순간�
 
 그래서, RUN 명령어는 라이브러리 설치를 하는 부분에서 주로 활용이 됩니다.
 
-```Docker file
+```Docker
 FROM python:3.7.9
 
 RUN pip install -r requirements.txt
