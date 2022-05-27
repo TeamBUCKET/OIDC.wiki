@@ -1,5 +1,3 @@
-# CoreDNS
-
 ### 💡 `Kubernetes의 DNS, coreDNS를 알아보자`
 
 ### CoreDNS 살펴보기
