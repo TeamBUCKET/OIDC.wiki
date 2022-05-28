@@ -2,6 +2,7 @@
 1. Linux 서버 3대 사용(AWS Linux 3 서버 사용)  
 
 2. 세 개의 노드 모두에서 이 단계를 반복
+
 모든 노드에 도커 설치
 ```
 sudo yum install docker -y
